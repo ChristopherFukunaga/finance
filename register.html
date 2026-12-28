@@ -1,2 +1,27 @@
 <!DOCTYPE html>
-Not yet implemented...
+<html>
+    <head>
+        <title>Register</title>
+        <div id="topDiv">
+            <h1>Registration</h1>
+            <p>Please complete the one time registration to ensure that your data is secure. This username and password will be used upon future login attempts.</p>
+        </div>
+
+        <script>
+            function register() {
+                var username = document.getElementById("username").value;
+                var password = document.getElementById("password").value;
+
+                fetch("registerUser", {"method": "POST", "body": {"username": username, "password": password}, "headers": "application/json"})
+                .catch((error) => {console.log(error)});
+            }
+        </script>
+    </head>
+    <body>
+        <form>
+            <input name="username" id="username" type="text">
+            <input name="password" id="password" type="text">
+            <button type="button" onclick="register">Submit</button>
+        </form>
+    </body>
+</html>
